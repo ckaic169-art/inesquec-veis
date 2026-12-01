@@ -314,7 +314,9 @@
       </div>
 
       <div class="video-destaque">
-        <video id="docVideo" controls playsinline preload="metadata"></video>
+        <video controls playsinline preload="metadata">
+          <source src="documentario.mp4" type="video/mp4">
+        </video>
         <div class="video-caption">Documentário</div>
       </div>
 
@@ -479,28 +481,6 @@
       menuCheckbox.checked = false;
     }
   });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
-<script>
-/* Documentário em HLS: uma única linha do tempo, carregada em pedaços pequenos.
-   Os arquivos ficam na pasta "documentario/" (doc.m3u8 + doc-000.ts, doc-001.ts...). */
-(function () {
-  "use strict";
-  var v = document.getElementById("docVideo");
-  if (!v) return;
-  var url = "documentario/doc.m3u8";
-
-  if (v.canPlayType("application/vnd.apple.mpegurl")) {
-    /* Safari / iPhone: suporte nativo */
-    v.src = url;
-  } else if (window.Hls && Hls.isSupported()) {
-    /* Chrome, Edge, Firefox e Android: só começa a baixar quando der play */
-    var hls = new Hls({ autoStartLoad: false });
-    hls.loadSource(url);
-    hls.attachMedia(v);
-    v.addEventListener("play", function () { hls.startLoad(); }, { once: true });
-  }
 })();
 </script>
 </body>
