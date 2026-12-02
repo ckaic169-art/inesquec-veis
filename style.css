@@ -309,7 +309,7 @@ nav.primary-nav a:hover::after{ transform:scaleX(1); }
   max-width:820px; margin:0 auto; border-radius:var(--raio); overflow:hidden;
   border:1px solid var(--vidro-borda); box-shadow:var(--sombra); background:var(--bg-2);
 }
-.video-destaque video{ width:100%; display:block; max-height:480px; object-fit:cover; }
+.video-destaque video{ width:100%; display:block; aspect-ratio:16/9; max-height:480px; background:#000; object-fit:contain; }
 .videos-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; align-items:start; }
 .videos-grid .video-destaque{ max-width:none; margin:0; }
 @media (max-width: 760px){

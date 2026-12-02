@@ -370,9 +370,7 @@
       </div>
 
       <div class="video-destaque">
-        <video controls playsinline preload="metadata">
-          <source src="documentario.mp4" type="video/mp4">
-        </video>
+        <video id="docVideo" controls playsinline preload="metadata"></video>
         <div class="video-caption">Documentário</div>
       </div>
 
@@ -533,6 +531,46 @@
       menuCheckbox.checked = false;
     }
   });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+/* Documentário: procura a pasta em HLS (com e sem acento, como aparece no GitHub)
+   e, se nenhuma existir, usa o arquivo documentario.mp4. */
+(function () {
+  "use strict";
+  var v = document.getElementById("docVideo");
+  if (!v) return;
+
+  var candidatos = [
+    "doc.m3u8",
+    "documentario/doc.m3u8"
+  ];
+
+  function existe(url) {
+    return fetch(url, { method: "HEAD" })
+      .then(function (r) { return r.ok; })
+      .catch(function () { return false; });
+  }
+
+  function usarHls(url) {
+    if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = url;
+    } else if (window.Hls && Hls.isSupported()) {
+      var hls = new Hls({ autoStartLoad: false });
+      hls.loadSource(url);
+      hls.attachMedia(v);
+      v.addEventListener("play", function () { hls.startLoad(); }, { once: true });
+    }
+  }
+
+  (function tentar(i) {
+    if (i >= candidatos.length) return;
+    existe(candidatos[i]).then(function (ok) {
+      if (ok) usarHls(candidatos[i]); else tentar(i + 1);
+    });
+  })(0);
 })();
 </script>
 </body>
